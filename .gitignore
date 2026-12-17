@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+# 环境变量文件一律不入库：.env 里是真 Key，.env.example 也按你的要求排除
+.env*
+.streamlit/
+data/vector_db/
+.ipynb_checkpoints/
+.DS_Store

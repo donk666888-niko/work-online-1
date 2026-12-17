@@ -1,0 +1,9 @@
+# 统一换行符，避免 Windows 下提交的 CRLF 让 diff 满屏飘
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.pdf binary
+*.ipynb binary

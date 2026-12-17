@@ -1,0 +1,17 @@
+# 全部依赖只服务于「智谱一家」：不需要 OpenAI / 百度 / 讯飞 的 API Key
+langchain-core==0.3.0
+langchain-text-splitters==0.3.0
+langchain-chroma==0.1.2
+zhipuai==2.1.5.20250106
+sniffio                 # zhipuai 2.1.5 漏声明了这个依赖，不装会在 import 阶段报 ModuleNotFoundError
+pymupdf==1.25.3
+streamlit==1.43.0
+python-dotenv==1.0.1
+
+# 说明
+# 1) langchain-chroma 会间接安装 chromadb（向量库本体）。chromadb 对 Python 3.13
+#    的预编译轮子支持不全，若安装失败请改用 Python 3.11 / 3.12。
+# 2) 没有安装 langchain-community 与 langchain-openai：
+#    - PDF 由 pymupdf 直接解析（见 src/loader.py），省掉 unstructured/nltk 一大串依赖；
+#    - LLM 由 src/llm.py 的适配器直连 zhipuai SDK；
+#    - Embedding 由 src/embedding.py 直连智谱 embedding-3。
